@@ -18,7 +18,7 @@ Npm.depends({
 
 
 Package.onUse(function (api) {
-  api.versionsFrom(["3.0.1", "3.1", "3.2"]);
+  api.versionsFrom(["3.0.1", "3.1", "3.2", "3.3", "3.4"]);
   api.use([
     "underscore",
     "ecmascript",

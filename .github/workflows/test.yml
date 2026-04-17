@@ -8,16 +8,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        meteor: ["3.1.2", "3.2"]
+        meteor: ["3.1.2", "3.2", "3.4"]
         redis-version: [4, 5, 6, 7]
+    services:
+      redis:
+        image: redis:${{ matrix.redis-version }}
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
 
     steps:
       - uses: actions/checkout@v4
-
-      - name: Start Redis
-        uses: supercharge/redis-github-action@1.5.0
-        with:
-          redis-version: ${{ matrix.redis-version }}
 
       - name: Setup Meteor
         uses: meteorengineer/setup-meteor@v2
