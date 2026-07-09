@@ -1,6 +1,6 @@
 Package.describe({
   name: "cultofcoders:redis-oplog",
-  version: "3.0.1",
+  version: "3.0.2",
   // Brief, one-line summary of the package.
   summary: "Replacement for Meteor's MongoDB oplog implementation",
   // URL to the Git repository containing the source code for this package.
@@ -11,14 +11,13 @@ Package.describe({
 });
 
 Npm.depends({
-  redis: "3.1.2",
+  ioredis: "5.4.1",
   "deep-extend": "0.6.0",
   "lodash.clonedeep": "4.5.0",
 });
 
-
 Package.onUse(function (api) {
-  api.versionsFrom(["3.0.1", "3.1", "3.2"]);
+  api.versionsFrom(["3.4"]);
   api.use([
     "underscore",
     "ecmascript",
@@ -31,6 +30,7 @@ Package.onUse(function (api) {
     "id-map",
     "mongo-id",
     "tracker",
+    "binary-heap",
   ]);
 
   api.mainModule("redis-oplog.js", "server");
